@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang = "en">
+<head>
+<meta charset = "UTF-8">
+<meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+<title> | WIRED || LAYER: 01 | </title>
+
+<style>
+    /* || RESET & BASE STYLES || */
+
+    * {
+        margin: 0;
+        padding: 0;
+
+        box-sizing: border-box;
+        font-family: 'Courier New', Courier, monospace;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+
+        background-color: #000;
+        color: #fff;
+    }
+
+    ::selection {
+        background: transparent;
+    }
+
+    ::-moz-selection {
+        background: transparent;
+    }
+
+    .container {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(255, 49, 186, 0.432);
+        pointer-events: none;
+    }
+
+    #screen {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        object-fit: none;
+
+        background-image: radial-gradient(transparent 55%, black);
+        pointer-events: none;
+        z-index: 999;
+    }
+
+    .lain_main {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -36%);
+
+        width: 100%;
+        height: 100%;
+        object-fit: none;
+        
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    .lain_tears {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -42%) scale(0.75);
+
+        width: 100%;
+        height: 100%;
+        object-fit: none;
+        
+        z-index: 5;
+        pointer-events: none;
+    }
+
+    .lain_bg_layer {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        z-index: 55;
+        pointer-events: none;
+    }
+
+    .present_day_media, .lain_text_layer {
+        position: fixed;
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+
+        z-index: 50;
+        pointer-events: none;
+    }
+
+    /* || BUTTONS || */
+
+    .lain_head_button {
+        position: fixed;
+        top: 40.5%;
+        left: 47.8%;
+
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+
+        z-index: 10;
+        opacity: 0;
+        pointer-events: all;
+        cursor: pointer;
+    }
+
+    .lets_all_love_lain_button {
+        position: fixed;
+        bottom: 5%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        padding: 12px 24px;
+
+        background: #da5f94;
+        color: white;
+        border: none;
+        border-radius: 8px;
+
+        font-family: 'LoveLetter';
+        font-size: 15px;
+        cursor: pointer;
+        pointer-events: all;
+        z-index: 10;
+    }
+
+    .lain_text {
+        position: absolute;
+        left: 100%;
+
+        font-family: 'LoveLetter';
+        color: #ff61a8;
+        white-space: nowrap;
+        cursor: pointer;
+        pointer-events: auto;
+
+        z-index: 1;
+        animation: scrollText linear forwards;
+    }
+
+    /* || VISUAL EFFECTS || */
+
+    .flash_overlay {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgb(14, 14, 14);
+        pointer-events: none;
+        opacity: 0;
+        z-index: 52;
+    }
+
+    .noise_overlay {
+        position: absolute;
+
+        inset: -200%;
+        z-index: 999;
+        opacity: 10%;
+
+        background: url("assets/noise.png");
+        animation: shift 0.2s linear infinite both;
+        pointer-events: none;
+    }
+
+    .scanlines {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+
+        opacity: 100%;
+        z-index: 998;
+        pointer-events: none;
+        animation: scan 100s linear infinite both;
+    }
+
+    .bezel {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+
+        box-shadow: 2px 2px 8px rgb(24, 24, 24);
+        z-index: 1000;
+        pointer-events: none;
+    }
+    
+    /* || FONTS || */
+
+    @font-face {
+        font-family: 'LoveLetter';
+        src: url('assets/LoveLetter.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+    }
+
+    /* || KEYFRAMES || */
+
+    @keyframes scrollText {
+        0% {
+            left: 100%;
+        }
+
+        100% {
+            left: -100%;
+        }
+
+        0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+            opacity: 1;
+        }
+
+        20%, 22%, 24%, 55% {
+            opacity: 0.4;
+        }
+    }
+
+    @keyframes shift {
+        0% {
+            transform: translateX(10%) translateY(10%);
+        }
+
+        100% {
+            transform: translateX(-10%) translateY(-10%);
+        }
+    }
+
+    @keyframes scan {
+        0% {
+            transform: translateY(5%);
+        }
+
+        100% {
+            transform: translateY(-5%);
+        }
+    }
+
+</style>
+</head>
+
+<body>
+<div class = "container">
+  <div id = "screen"> 
+    <video class = "present_day_media" playsinline id = "present_day_media" style = "display: none;">
+        <source src = "assets/present_day_media.mp4" type = "video/mp4">
+    </video>
+
+    <div class = "flash_overlay" id = "flash_overlay" style = "display: none;"> </div>
+    <div class = "noise_overlay" id = "noise_overlay"> </div>
+    <div class = "lain_text_layer" id = "lain_text_layer"> </div>
+    <div class = "lain_bg_layer" id = "lain_bg_layer">
+        <img src = "assets/lain_bg.gif" class = "lain_main" id = "lain_main">
+        <img src = "assets/lain_tears.gif" class = "lain_tears" id = "lain_tears" style = "display: none;">
+    </div>
+
+    <img src = "assets/scanlines.png" class = "scanlines">
+    <img src = "assets/bezel.png" class = "bezel">
+
+    <button class = "lain_head_button" id = "lain_head_button" button = true>
+    <button class = "lets_all_love_lain_button" id = "love_button" button = true> LET'S ALL LOVE LAIN! </button>
+  </div>
+</div>
+
+<audio id = "bg_music" hidden loop muted preload = "auto" style = "display: none;">
+  <source src = "assets/bg_music.mp3" type = "audio/mp3">
+</audio>
+
+<audio id = "ambiance" hidden loop preload = "auto" style = "display: none;">
+  <source src = "assets/ambiance.mp3" type = "audio/mp3">
+</audio>
+
+<audio id = "click_sfx" hidden preload = "auto" style = "display: none;">
+    <source src = "assets/click_sfx.mp3" type = "audio/mp3">
+</audio>
+
+<audio id = "ui_click_sfx" hidden preload = "auto" style = "display: none;">
+    <source src = "assets/ui_click_sfx.mp3" type = "audio/mp3">
+</audio>
+
+<script>
+let position = 0;
+const msg = " | WIRED || LAYER: 01 | — BREAK THE BARRIER — ";
+
+function scrollTitle() {
+  const len = msg.length;
+  const pos = position % len;
+  
+  document.title = msg.substring(pos) + msg.substring(0, pos);
+  position++;
+  setTimeout(scrollTitle, 150);
+}
+scrollTitle();
+
+function LainChange(selectedId) {
+    const images = document.querySelectorAll('.lain_bg_layer img');
+
+    images.forEach(img => {
+        if (img.id === selectedId) {
+            img.style.display = 'block';
+            gsap.fromTo(img, {
+                duration: 5,
+                opacity: 0
+            }, {
+                duration: 10,
+                opacity: 1
+            });
+        } else {
+            gsap.to(img, {
+                duration: 1,
+                opacity: 0,
+                onComplete: () => img.style.display = 'none'
+            });
+        }
+    });
+}
+
+function disableButtons(duration = 0, state = true) {
+    const buttons = document.querySelectorAll('[button]');
+
+    buttons.forEach(btn => {
+        if (state) {
+            btn.setAttribute('disabled', 'true');
+            btn.style.pointerEvents = 'none';
+        } else {
+            btn.removeAttribute('disabled');
+            btn.style.pointerEvents = '';
+        }
+    });
+
+    if (state && duration > 0) {
+        setTimeout(() => disableButtons(0, false), duration);
+    }
+}
+
+function spawnTextLine() {
+    const el = document.createElement('div');
+    el.className = 'lain_text';
+    el.textContent = 'let’s all love lain';
+    el.setAttribute('button', 'true');
+
+    el.style.top = Math.random() * 100 + '%';
+    el.style.animationDuration = (18 + Math.random() * 20) + 's';
+    el.style.fontSize = (14 + Math.random() * 12) + 'px';
+
+    const msg = "let's all love lain";
+    el.onclick = () => {
+        const words = msg.split(' ');
+
+        function speakWord(index) {
+            if (index >= words.length) return;
+
+            const utterance = new SpeechSynthesisUtterance(words[index]);
+            const voices = speechSynthesis.getVoices();
+            if (voices.length) {
+                const randomVoice = voices[Math.floor(Math.random() * voices.length)];
+                utterance.voice = randomVoice;
+            }
+
+            utterance.pitch = Math.random() * 0.5 + 0.3;
+            utterance.rate = Math.random() * 0.3 + 0.56;
+            utterance.volume = 0.75;
+
+            speechSynthesis.speak(utterance);
+            setTimeout(() => speakWord(index + 1), 300);
+        }
+
+        speakWord(0);
+    };
+
+    document.getElementById('lain_text_layer').appendChild(el);
+    el.addEventListener('animationend', () => el.remove());
+}
+
+for (let i = 0; i < 50; i++) {
+    setTimeout(spawnTextLine, i * 600);
+}
+setInterval(spawnTextLine, 2500);
+
+love_button.onclick = () => {
+    present_day_media.style.display = 'block';
+    lain_bg_layer.style.display = 'none';
+    lain_text_layer.style.opacity = 0;
+
+    disableButtons(0, true);
+    gsap.to(ambiance, { 
+        volume: 0, duration: 1.5
+    });
+
+    gsap.to(bg_music, { 
+        volume: 0, duration: 1.5
+    });
+
+    present_day_media.play().catch(() => {});
+    present_day_media.addEventListener('ended', () => {
+        present_day_media.style.display = 'none';
+        lain_bg_layer.style.display = 'block';
+        lain_text_layer.style.opacity = 1;
+
+        disableButtons(0, false);
+        gsap.to(ambiance, { 
+            volume: 0.75, duration: 1
+        });
+        gsap.to(bg_music, { 
+            volume: 0.85, duration: 1
+        });
+    });
+};
+
+lain_head_button.onclick = () => {
+    bg_music.muted = !bg_music.muted;
+
+    if (!bg_music.muted) {
+        bg_music.play().catch(() => {});
+        flash_overlay.style.display = 'block';
+
+        LainChange('lain_tears');
+        gsap.to(flash_overlay, { 
+            opacity: 1, duration: 2.5
+        });
+        gsap.to(ambiance, { 
+            volume: 0.4, duration: 2.5
+        });
+    } else {
+        bg_music.pause();
+
+        LainChange('lain_main');
+        gsap.to(flash_overlay, { 
+            opacity: 0, duration: 2.5,
+            onComplete: () => flash_overlay.style.display = 'none'
+        });
+        gsap.to(ambiance, { 
+            volume: 0.75, duration: 1 
+        });
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    click_sfx.volume = 0.85;
+    ui_click_sfx.volume = 0.8;
+    ambiance.volume = 0.75;
+
+    document.addEventListener('click', (object) => {
+        if (object.target.getAttribute('button')) {
+            ui_click_sfx.pause();
+            ui_click_sfx.currentTime = 0.11;
+            ui_click_sfx.play();
+        } else {
+            click_sfx.pause();
+            click_sfx.currentTime = 0;
+            click_sfx.play();
+        }
+    });
+
+    const ActivityInterval = setInterval(function() {
+      if (navigator.userActivation.hasBeenActive) {
+        ambiance.play().catch(() => {});
+        clearInterval(ActivityInterval);
+      }
+    }, 1000);
+});
+
+</script>
+<script src = "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"> </script>
+
+</body>
+</html>
